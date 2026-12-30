@@ -1382,7 +1382,7 @@
       color: white; padding: 12px; border-radius: 40px; font-size: 14px; font-weight: 700; justify-content: center;
     }
 
-    #landingSection { padding: 12px 0 48px; position: relative; }
+    #landingSection { padding: 48px 0 48px; position: relative; }
     .ilp-scroll-progress {
       position: fixed; top: 64px; left: 0; height: 3px; width: 0%;
       background: linear-gradient(90deg, #2563eb, #7c3aed, #ec4899, #10b981);
@@ -1413,8 +1413,8 @@
       .ilp-float-1 { animation: homeFloat 5.2s ease-in-out infinite; }
       .ilp-float-2 { animation: homeFloatAlt 6.4s ease-in-out infinite; }
       .ilp-scan-beam { animation: homeScanBeam 3.2s ease-in-out infinite; }
-      .ilp-reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s cubic-bezier(0.16,1,0.3,1), transform 0.55s cubic-bezier(0.16,1,0.3,1); }
-      .ilp-reveal.visible { opacity: 1; transform: translateY(0); }
+      .ilp-reveal { opacity: 1; transform: none; }
+      .ilp-reveal.visible { opacity: 1; transform: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       .ilp-reveal { opacity: 1; transform: none; }
@@ -1765,11 +1765,6 @@
     .occ-hc-title { font-size: 15px; font-weight: 800; color: #0f172a; margin-bottom: 3px; }
     .occ-hc-desc { font-size: 11.5px; color: #64748b; line-height: 1.38; margin-bottom: 6px; }
     .occ-hc-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; background: #eef2ff; color: #4338ca; }
-    .home-search-input {
-      padding: 8px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
-      font-size: 13px; min-width: 240px; outline: none; background: #fff;
-    }
-    .home-search-input:focus { border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79,70,229,0.12); }
 
     /* Interactive Spider-Hero Fun Tile in empty 2-col slot */
     .occ-spidey-tile {
@@ -2685,7 +2680,6 @@
             <button type="button" class="occ-cat-btn" data-cat="identity" onclick="filterHomeCards('identity', this)"><span class="bi-en">Identity</span><span class="bi-inline-sep">/</span><span class="bi-hi">आधार व वोटर</span></button>
             <button type="button" class="occ-cat-btn" data-cat="pan" onclick="filterHomeCards('pan', this)"><span class="bi-en">PAN Cards</span><span class="bi-inline-sep">/</span><span class="bi-hi">पैन कार्ड</span></button>
             <button type="button" class="occ-cat-btn" data-cat="welfare" onclick="filterHomeCards('welfare', this)"><span class="bi-en">Welfare &amp; Health</span><span class="bi-inline-sep">/</span><span class="bi-hi">योजना व हेल्थ</span></button>
-            <input type="search" id="homeToolSearch" class="home-search-input" placeholder="🔍 Search Aadhar, PAN, PVC, CSC / आधार, पैन खोजें..." oninput="filterHomeCards(null, null)">
           </div>
         </div>
 
@@ -3130,8 +3124,8 @@
             <button type="button" class="fr-cat-pill" data-cat="Other">⚡ <span class="bi-en">Other</span><span class="bi-hi">अन्य</span></button>
           </div>
           <div class="fr-inputs-row">
-            <input type="text" id="frUserName" class="fr-field-input" placeholder="Your Name / आपका नाम (Optional)">
-            <input type="text" id="frUserContact" class="fr-field-input" placeholder="CSC / Online Shop Name or Mobile">
+            <input type="text" id="frUserName" class="fr-field-input" autocomplete="off" name="ilp_fr_name" placeholder="Your Name / आपका नाम (Optional)">
+            <input type="text" id="frUserContact" class="fr-field-input" autocomplete="off" name="ilp_fr_contact" placeholder="CSC / Online Shop Name or Mobile">
           </div>
           <textarea id="frMessageInput" class="fr-textarea" rows="3" required
             placeholder="Write your request / यहाँ लिखें: आपको कौनसा नया कार्ड या प्रिंटिंग फीचर चाहिए?"></textarea>
@@ -10370,7 +10364,7 @@
   .ilp-field input,.ilp-field select{padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:13px;outline:none;font-family:inherit;}
   .ilp-field input:focus{border-color:#2563eb;}
   .ilp-link{color:#2563eb;cursor:pointer;font-weight:700;text-decoration:underline;font-size:12.5px;}
-  .ilp-user-badge{position:fixed;top:76px;right:14px;z-index:99975;background:rgba(15,23,42,.94);color:#f8fafc;font-size:11.5px;font-weight:600;padding:5px 8px 5px 12px;border-radius:30px;display:flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.18);box-shadow:0 4px 16px rgba(0,0,0,.28);cursor:pointer;transition:.15s;backdrop-filter:blur(8px);}
+  .ilp-user-badge{position:fixed;top:70px;right:2%;z-index:99975;background:rgba(15,23,42,.94);color:#f8fafc;font-size:11.5px;font-weight:600;padding:5px 8px 5px 12px;border-radius:30px;display:flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.18);box-shadow:0 4px 16px rgba(0,0,0,.28);cursor:pointer;transition:.15s;backdrop-filter:blur(8px);}
   .ilp-user-badge:hover{background:rgba(15,23,42,1);}
   .ilp-user-badge .ilp-dot{width:8px;height:8px;border-radius:50%;background:#f59e0b;box-shadow:0 0 8px currentColor;flex-shrink:0;}
   .ilp-user-badge .ilp-dot.ok{background:#10b981;box-shadow:0 0 8px #10b981;}
@@ -13856,12 +13850,6 @@ ILP_AUTH.submitRegistration = async function () {
     document.querySelectorAll('.ilp-lang-btn').forEach(function (btn) {
       btn.classList.toggle('active', btn.getAttribute('data-lang') === allowed);
     });
-    var searchEl = document.getElementById('homeToolSearch');
-    if (searchEl) {
-      searchEl.placeholder = allowed === 'hi'
-        ? '🔍 आधार, पैन, PVC, CSC कार्ड खोजें...'
-        : (allowed === 'en' ? '🔍 Search Aadhar, PAN, PVC, CSC tools...' : '🔍 Search Aadhar, PAN, PVC, CSC / आधार, पैन खोजें...');
-    }
     var frName = document.getElementById('frUserName');
     var frContact = document.getElementById('frUserContact');
     var frMsg = document.getElementById('frMessageInput');
@@ -13893,26 +13881,16 @@ ILP_AUTH.submitRegistration = async function () {
     var activeBtn = document.querySelector('.occ-cat-btn.active');
     var activeCat = cat || (activeBtn ? (activeBtn.getAttribute('data-cat') || 'all') : 'all');
 
-    var q = (document.getElementById('homeToolSearch') ? document.getElementById('homeToolSearch').value : '').trim().toLowerCase();
     document.querySelectorAll('#homeOneClickGrid .occ-home-card').forEach(function (c) {
       var cardCat = c.getAttribute('data-occ-cat') || 'all';
-      var text = (c.textContent + ' ' + (c.getAttribute('data-keywords') || '')).toLowerCase();
       var okCat = (activeCat === 'all' || cardCat === activeCat);
-      var okQ = (!q || text.indexOf(q) !== -1);
-      c.style.display = (okCat && okQ) ? 'flex' : 'none';
+      c.style.display = okCat ? 'flex' : 'none';
     });
     var spTile = document.getElementById('spideyFunTile');
-    if (spTile) spTile.style.display = (activeCat === 'all' && !q) ? 'flex' : 'none';
-    if (q) {
-      document.querySelectorAll('#homeMoreToolsBlock .landing-hub-card, #homeCscSeoBlock .csc-seo-card').forEach(function (c) {
-        var text = (c.textContent + ' ' + (c.getAttribute('data-keywords') || '')).toLowerCase();
-        c.style.display = text.indexOf(q) !== -1 ? 'flex' : 'none';
-      });
-    } else {
-      document.querySelectorAll('#homeMoreToolsBlock .landing-hub-card, #homeCscSeoBlock .csc-seo-card').forEach(function (c) {
-        c.style.display = 'flex';
-      });
-    }
+    if (spTile) spTile.style.display = (activeCat === 'all') ? 'flex' : 'none';
+    document.querySelectorAll('#homeMoreToolsBlock .landing-hub-card, #homeCscSeoBlock .csc-seo-card').forEach(function (c) {
+      c.style.display = 'flex';
+    });
   };
 
   /* Interactive Mouse-Tracking Spider-Hero Fun Tile */

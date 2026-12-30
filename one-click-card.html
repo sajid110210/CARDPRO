@@ -568,10 +568,6 @@ input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; h
   <p class="subtitle">Drop any PDF card to auto-crop, enhance dull faces into studio clarity, and print crisp A4, 4×6, or PVC layouts.</p>
 
   <div class="landing-controls">
-    <div class="search-container">
-      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-      <input type="text" id="searchInput" placeholder="Search Aadhar, PAN, Voter ID, ABHA, Ration...">
-    </div>
     <div class="cat-pills" id="categoryPills">
       <button type="button" class="cat-pill active" data-cat="all">All Cards (10)</button>
       <button type="button" class="cat-pill" data-cat="identity">Identity &amp; Voter</button>
@@ -1134,13 +1130,11 @@ function setScanning(show, title, sub) {
    LANDING PAGE LOGIC (STAGGERED + CATEGORY FILTER + SEARCH)
    ============================================================ */
 function renderLandingPage() {
-  const query = ($('searchInput').value || '').toLowerCase().trim();
   els.toolGrid.innerHTML = '';
   let idx = 0;
   Object.values(TOOLS).forEach(tool => {
     const matchCat = state.activeCategory === 'all' || tool.cat === state.activeCategory;
-    const matchQ = !query || tool.name.toLowerCase().includes(query) || tool.desc.toLowerCase().includes(query);
-    if (!matchCat || !matchQ) return;
+    if (!matchCat) return;
 
     const card = document.createElement('div');
     card.className = 'card';
@@ -1159,7 +1153,6 @@ function renderLandingPage() {
   });
 }
 
-$('searchInput').addEventListener('input', renderLandingPage);
 document.querySelectorAll('#categoryPills .cat-pill').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('#categoryPills .cat-pill').forEach(b => b.classList.remove('active'));
