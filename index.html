@@ -15424,6 +15424,9 @@ ILP_AUTH.submitRegistration = async function () {
   @media print {
     .splash-cursor { display: none !important; }
   }
+  body:not(.mode-landing) .splash-cursor {
+    display: none !important;
+  }
 </style>
 <div class="splash-cursor no-print" id="ilpSplashCursor" aria-hidden="true">
   <canvas class="splash-cursor__canvas" id="ilpSplashCursorCanvas"></canvas>
@@ -16040,9 +16043,51 @@ void main() {
       if (t >= 1) introStart = -1;
       lastActivity = now;
     };
+    const rootEl = document.getElementById('ilpSplashCursor');
+    const isVisibleEl = el => {
+      if (!el) return false;
+      const st = getComputedStyle(el);
+      return st.display !== 'none' && st.visibility !== 'hidden' && parseFloat(st.opacity || '1') > 0;
+    };
+    const isHomeActive = () => {
+      if (!document.body.classList.contains('mode-landing')) return false;
+      const landing = document.getElementById('landingSection');
+      if (!landing || !isVisibleEl(landing)) return false;
+      const hiddenToolIds = ['jointSection', 'bandhkamSection', 'homePdfPopover'];
+      for (let i = 0; i < hiddenToolIds.length; i++) {
+        const node = document.getElementById(hiddenToolIds[i]);
+        if (node && isVisibleEl(node)) return false;
+      }
+      const modals = document.querySelectorAll('.ilp-overlay, .info-modal-overlay, .user-modal-overlay');
+      for (let i = 0; i < modals.length; i++) {
+        if (isVisibleEl(modals[i])) return false;
+      }
+      return true;
+    };
+    const hardClearSim = () => {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      bursts.length = 0;
+      pointers.forEach(p => { p.ready = false; p.moved = false; });
+      if (!gl.isContextLost()) {
+        [dye.read, dye.write, velocity.read, velocity.write].forEach(t => {
+          gl.bindFramebuffer(gl.FRAMEBUFFER, t.fbo);
+          gl.viewport(0, 0, t.width, t.height);
+          gl.clearColor(0, 0, 0, 0);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+        });
+        clearScreen();
+      }
+    };
+    const syncVisibility = () => {
+      const active = isHomeActive();
+      if (rootEl) rootEl.style.display = active ? '' : 'none';
+      if (!active) hardClearSim();
+      return active;
+    };
     const frame = now => {
       raf = 0;
       if (lost) return;
+      if (!syncVisibility()) return;
       if (!ready) {
         if (gl.isContextLost()) return;
         if (!finish()) { last = now; lastActivity = now; raf = requestAnimationFrame(frame); return; }
@@ -16062,6 +16107,7 @@ void main() {
       else clearScreen();
     };
     const wake = () => {
+      if (!syncVisibility()) return;
       lastActivity = performance.now();
       if (raf || lost) return;
       last = performance.now();
@@ -16073,6 +16119,7 @@ void main() {
       return { x: (cx - rect.left) / rect.width, y: 1 - (cy - rect.top) / rect.height };
     };
     const track = (id, cx, cy) => {
+      if (!syncVisibility()) return;
       const pt = locate(cx, cy);
       let p = pointers.get(id);
       if (!pt) { if (p) p.ready = false; return; }
@@ -16082,7 +16129,7 @@ void main() {
       wake();
     };
     const press = (cx, cy) => {
-      if (!cfg.clickSplash) return;
+      if (!cfg.clickSplash || !syncVisibility()) return;
       const pt = locate(cx, cy);
       if (pt) { bursts.push(pt); wake(); }
     };
@@ -16094,7 +16141,20 @@ void main() {
     const onTouchEnd = e => { Array.from(e.changedTouches).forEach(t => pointers.delete('t' + t.identifier)); };
     const onLeave = () => pointers.forEach(p => { p.ready = false; });
     const onLost = e => { e.preventDefault(); lost = true; cancelAnimationFrame(raf); raf = 0; };
+    const mo = typeof MutationObserver !== 'undefined' ? new MutationObserver(syncVisibility) : null;
+    if (mo) {
+      mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      ['landingSection', 'jointSection', 'bandhkamSection', 'homePdfPopover'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) mo.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
+      });
+      document.querySelectorAll('.ilp-overlay, .info-modal-overlay, .user-modal-overlay').forEach(el => {
+        mo.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
+      });
+    }
+
     const onRestored = () => {
+      if (mo) mo.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('touchstart', onTouchStart);
@@ -16119,7 +16179,7 @@ void main() {
     canvas.addEventListener('webglcontextrestored', onRestored);
 
     if (ready) resize();
-    if (introStart >= 0) wake();
+    if (syncVisibility() && introStart >= 0) wake();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
