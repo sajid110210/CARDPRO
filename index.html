@@ -16049,13 +16049,19 @@ void main() {
       const st = getComputedStyle(el);
       return st.display !== 'none' && st.visibility !== 'hidden' && parseFloat(st.opacity || '1') > 0;
     };
+    const ALL_TOOL_SECTION_IDS = [
+      'smartIdSection', 'passportSection', 'bgaiSection', 'enhancerSection',
+      'cropperSection', 'dailyLedgerSection', 'pdfSuiteSection',
+      'jointSection', 'bandhkamSection', 'oneClickCardSection',
+      'autoPassportSection', 'homePdfPopover'
+    ];
+    const CARD_OR_CONTROL_SEL = '.occ-home-card, .landing-hub-card, .csc-seo-card, .ilp-dock-pill, .ilp-dock-ledger-btn, .ilp-dock-all-btn, .ilp-pop-item, .occ-cat-btn, .ilp-user-badge, button, a, input, select, textarea';
     const isHomeActive = () => {
       if (!document.body.classList.contains('mode-landing')) return false;
       const landing = document.getElementById('landingSection');
       if (!landing || !isVisibleEl(landing)) return false;
-      const hiddenToolIds = ['jointSection', 'bandhkamSection', 'homePdfPopover'];
-      for (let i = 0; i < hiddenToolIds.length; i++) {
-        const node = document.getElementById(hiddenToolIds[i]);
+      for (let i = 0; i < ALL_TOOL_SECTION_IDS.length; i++) {
+        const node = document.getElementById(ALL_TOOL_SECTION_IDS[i]);
         if (node && isVisibleEl(node)) return false;
       }
       const modals = document.querySelectorAll('.ilp-overlay, .info-modal-overlay, .user-modal-overlay');
@@ -16135,8 +16141,22 @@ void main() {
     };
 
     const onPointerMove = e => { if (e.pointerType !== 'touch') track('p' + e.pointerId, e.clientX, e.clientY); };
-    const onPointerDown = e => { if (e.pointerType !== 'touch') press(e.clientX, e.clientY); };
-    const onTouchStart = e => { Array.from(e.changedTouches).forEach(t => { pointers.delete('t' + t.identifier); track('t' + t.identifier, t.clientX, t.clientY); press(t.clientX, t.clientY); }); };
+    const onPointerDown = e => {
+      if (e.pointerType === 'touch') return;
+      if (e.target && e.target.closest && e.target.closest(CARD_OR_CONTROL_SEL)) {
+        setTimeout(syncVisibility, 0);
+        return;
+      }
+      press(e.clientX, e.clientY);
+    };
+    const onTouchStart = e => {
+      if (e.target && e.target.closest && e.target.closest(CARD_OR_CONTROL_SEL)) {
+        setTimeout(syncVisibility, 0);
+        return;
+      }
+      Array.from(e.changedTouches).forEach(t => { pointers.delete('t' + t.identifier); track('t' + t.identifier, t.clientX, t.clientY); press(t.clientX, t.clientY); });
+    };
+    const onClickCheck = () => setTimeout(syncVisibility, 0);
     const onTouchMove = e => { Array.from(e.changedTouches).forEach(t => track('t' + t.identifier, t.clientX, t.clientY)); };
     const onTouchEnd = e => { Array.from(e.changedTouches).forEach(t => pointers.delete('t' + t.identifier)); };
     const onLeave = () => pointers.forEach(p => { p.ready = false; });
@@ -16144,7 +16164,7 @@ void main() {
     const mo = typeof MutationObserver !== 'undefined' ? new MutationObserver(syncVisibility) : null;
     if (mo) {
       mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
-      ['landingSection', 'jointSection', 'bandhkamSection', 'homePdfPopover'].forEach(id => {
+      ['landingSection'].concat(ALL_TOOL_SECTION_IDS).forEach(id => {
         const el = document.getElementById(id);
         if (el) mo.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
       });
@@ -16152,11 +16172,13 @@ void main() {
         mo.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
       });
     }
+    window.ilpSyncSplashCursor = syncVisibility;
 
     const onRestored = () => {
       if (mo) mo.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('click', onClickCheck, true);
       window.removeEventListener('touchstart', onTouchStart);
       window.removeEventListener('touchmove', onTouchMove);
       window.removeEventListener('touchend', onTouchEnd);
@@ -16170,6 +16192,7 @@ void main() {
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
+    window.addEventListener('click', onClickCheck, true);
     window.addEventListener('touchstart', onTouchStart, { passive: true });
     window.addEventListener('touchmove', onTouchMove, { passive: true });
     window.addEventListener('touchend', onTouchEnd, { passive: true });
