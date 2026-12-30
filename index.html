@@ -1097,6 +1097,51 @@
 </head>
 <body class="mode-landing">
 
+<!-- iLovePrint QR Self-Service & Multi-Shop Admin Bar -->
+<style>
+  #ilp-qr-bar {
+    position: relative;
+    z-index: 9999;
+    background: linear-gradient(90deg, #0f172a 0%, #1d4ed8 55%, #4f46e5 100%);
+    color: #fff;
+    padding: 8px 16px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.25);
+  }
+  #ilp-qr-bar .ilp-qr-brand { font-weight: 800; letter-spacing: 0.2px; }
+  #ilp-qr-bar .ilp-qr-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  #ilp-qr-bar a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    transition: background 0.15s ease;
+  }
+  #ilp-qr-bar a:hover { background: rgba(255, 255, 255, 0.28); }
+  #ilp-qr-bar a.ilp-qr-primary { background: #10b981; border-color: #34d399; color: #fff; }
+  #ilp-qr-bar a.ilp-qr-primary:hover { background: #059669; }
+  @media print { #ilp-qr-bar { display: none !important; } }
+</style>
+<div id="ilp-qr-bar">
+  <span class="ilp-qr-brand">NEW: iLovePrint QR Self-Service &amp; Shop Print Studio</span>
+  <div class="ilp-qr-links">
+    <a class="ilp-qr-primary" href="https://qr.iloveprint.in/shop/tamanna-shevgaon" target="_blank" rel="noopener">Scan &amp; Print Demo</a>
+    <a href="https://qr.iloveprint.in/admin" target="_blank" rel="noopener">Shop Owner Login</a>
+    <a href="https://qr.iloveprint.in/superadmin" target="_blank" rel="noopener">Create Your Shop</a>
+  </div>
+</div>
+
+
   <!-- TOP HEADER LOGO & LEGAL LINKS -->
   <header class="site-top-header no-print">
     <a class="site-logo" onclick="switchSuiteSection('landing')">
